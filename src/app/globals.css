@@ -55,6 +55,9 @@
     --bg-gradient-overlay: rgba(255, 255, 255, 0.95);
     --btn-bg-color: #f3f6fa;
     --color-link: #164e84;
+    --card-background: #ffffff;
+    --temp-high: #c65102; /* Darker orange for better contrast (4.5:1) */
+    --temp-low: #0f6cbd; /* Darker blue for better contrast (4.5:1) */
 }
 
 /* Dark theme */
@@ -69,6 +72,9 @@
     --color-link: #74ebd5;
     --btn-primary-color: #a7a7a7;
     --color-header-primary: #bcbcbc;
+    --card-background: #000;
+    --temp-high: #ffa94d; /* Brighter orange for dark mode (4.5:1) */
+    --temp-low: #7cc3ff; /* Brighter blue for dark mode (4.5:1) */
 }
 
 /* 

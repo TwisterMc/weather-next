@@ -17,7 +17,12 @@ export default function Header() {
     const isDetailsPage = pathname === '/details/';
 
     // Construct the title with consistent formatting
-    const pageTitle = isDetailsPage ? 'Weather Details' : 'Weather Dashboard';
+    const getPageTitle = () => {
+        if (isDetailsPage) return 'Weather Details';
+        if (pathname === '/forecast') return '16-Day Forecast';
+        return 'Weather Dashboard';
+    };
+    const pageTitle = getPageTitle();
     const locationTitle = city && state ? ` for ${city}, ${state}` : '';
     const title = pageTitle + locationTitle;
 
@@ -43,9 +48,6 @@ export default function Header() {
 
     return (
         <>
-            <a href="#main-content" className={styles.skipLink}>
-                Skip to main content
-            </a>
             <header className={styles.header} role="banner">
                 <div className={styles.titleRow}>
                     <h1 className={styles.title}>{title}</h1>
@@ -62,9 +64,19 @@ export default function Header() {
                             <Link
                                 href="/"
                                 className={styles.navLink}
-                                aria-current={!isDetailsPage ? 'page' : undefined}
+                                aria-current={pathname === '/' ? 'page' : undefined}
                             >
                                 Dashboard
+                            </Link>
+                            <span className={styles.navSeparator} aria-hidden="true">
+                                |
+                            </span>
+                            <Link
+                                href="/forecast"
+                                className={styles.navLink}
+                                aria-current={pathname === '/forecast' ? 'page' : undefined}
+                            >
+                                16-Day Forecast
                             </Link>
                             <span className={styles.navSeparator} aria-hidden="true">
                                 |

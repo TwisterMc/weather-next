@@ -1,0 +1,155 @@
+.long-range-forecast {
+    box-sizing: border-box;
+    width: calc(100% - 16px);
+    margin: 8px;
+    padding: 8px;
+    background: var(--background-secondary, rgba(255, 255, 255, 0.05));
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-color, rgba(0, 0, 0, 0.1));
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile first: single column */
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Tablet */
+@media (min-width: 640px) {
+    .long-range-forecast {
+        width: calc(100% - 32px);
+        margin: 16px;
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .forecast-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns for tablets */
+        gap: 16px;
+    }
+}
+
+/* Laptop */
+@media (min-width: 1024px) {
+    .long-range-forecast {
+        width: 100%;
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .forecast-grid {
+        grid-template-columns: repeat(4, 1fr); /* 4 columns for desktop */
+        gap: 20px;
+    }
+}
+
+.forecast-card {
+    background: var(--card-background, #fff);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease-in-out;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0; /* Prevents grid items from expanding beyond their container */
+}
+
+@media (hover: hover) {
+    .forecast-card:hover {
+        transform: translateY(-2px);
+    }
+}
+
+.forecast-date {
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.forecast-icon {
+    margin: 10px 0;
+    font-size: 1.75rem;
+}
+
+/* Tablet and up */
+@media (min-width: 640px) {
+    .forecast-card {
+        border-radius: 12px;
+        padding: 16px;
+    }
+
+    .forecast-date {
+        margin: 0 0 12px 0;
+        font-size: 1.1rem;
+    }
+
+    .forecast-icon {
+        margin: 12px 0;
+        font-size: 2rem;
+    }
+}
+
+.forecast-condition {
+    margin: 8px 0;
+    font-size: 0.9rem;
+    color: var(--text-color-secondary);
+}
+
+.forecast-temps-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.forecast-temps {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+
+/* Tablet and up */
+@media (min-width: 640px) {
+    .forecast-temps-container {
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .forecast-temps {
+        gap: 16px;
+    }
+}
+
+.forecast-temps.celsius {
+    font-size: 0.9em;
+    color: var(--text-color-secondary);
+}
+
+.forecast-temps .high {
+    color: var(--temp-high);
+    font-weight: bold;
+}
+
+.forecast-temps .low {
+    color: var(--temp-low);
+}
+
+.forecast-loading {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-color-secondary);
+}
+
+.forecast-error {
+    text-align: center;
+    padding: 2rem;
+    color: var(--error-color);
+}
