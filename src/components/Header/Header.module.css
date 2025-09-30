@@ -25,12 +25,21 @@
     text-align: center;
 }
 
+.headerControls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
 .navigation {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     margin: 0.5rem 0;
     justify-content: center;
+    width: 100%;
 }
 
 .navLink {
@@ -49,6 +58,18 @@
 .navSeparator {
     color: var(--color-header-primary);
     opacity: 0.5;
+}
+
+/* Tablet and above */
+@media (min-width: 640px) {
+    .headerControls {
+        flex-direction: row;
+        justify-content: flex-end;
+    }
+
+    .navigation {
+        width: auto;
+    }
 }
 
 .buttonGroup {

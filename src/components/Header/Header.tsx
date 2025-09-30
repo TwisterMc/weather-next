@@ -51,15 +51,7 @@ export default function Header() {
             <header className={styles.header} role="banner">
                 <div className={styles.titleRow}>
                     <h1 className={styles.title}>{title}</h1>
-                    <div
-                        style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '1rem',
-                            flex: 1,
-                            justifyContent: 'flex-end',
-                        }}
-                    >
+                    <div className={styles.headerControls}>
                         <nav className={styles.navigation} role="navigation" aria-label="Main">
                             <Link
                                 href="/"
