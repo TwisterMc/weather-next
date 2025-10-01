@@ -30,7 +30,6 @@
     flex-direction: column;
     align-items: center;
     gap: 1rem;
-    width: 100%;
 }
 
 .navigation {
@@ -145,7 +144,6 @@
 
     .navigation {
         margin: 0 1rem;
-        flex-shrink: 0;
     }
 
     .buttonGroup {
