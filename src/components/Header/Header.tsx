@@ -15,11 +15,12 @@ export default function Header() {
     const { unitSystem, setUnitSystem } = useUnit();
     const pathname = usePathname();
     const isDetailsPage = pathname === '/details/';
+    const isLongTermForecastPage = pathname === '/forecast';
 
     // Construct the title with consistent formatting
     const getPageTitle = () => {
         if (isDetailsPage) return 'Weather Details';
-        if (pathname === '/forecast') return '16-Day Forecast';
+        if (isLongTermForecastPage) return '16-Day Forecast';
         return 'Weather Dashboard';
     };
     const pageTitle = getPageTitle();
@@ -29,7 +30,7 @@ export default function Header() {
     // Update document title
     useEffect(() => {
         document.title = title;
-    }, [title]);
+    }, [title, pathname]);
 
     // Close modal when escape key is pressed
     useEffect(() => {

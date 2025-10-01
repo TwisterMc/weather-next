@@ -9,8 +9,6 @@ export default function WeatherDetails() {
     const { theme } = useTheme();
     const { unitSystem } = useUnit();
 
-    console.log(weather);
-
     const getTemperatureColor = (temp: number | null, isCelsius: boolean = false): string => {
         if (temp === null) return 'var(--color-primary)';
 

@@ -329,10 +329,10 @@ export function WeatherProvider({ children }: { children: ReactNode }) {
 
         setLoading(true);
         const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,precipitation_probability,uv_index,relative_humidity_2m,dew_point_2m,visibility,surface_pressure&daily=sunrise,sunset&temperature_unit=fahrenheit&timezone=America%2FChicago`;
-        console.log('Fetching weather data:', { url, latitude, longitude });
+        // console.log('Fetching weather data:', { url, latitude, longitude });
         fetch(url)
             .then((response) => {
-                console.log('Weather API response status:', response.status);
+                // console.log('Weather API response status:', response.status);
                 if (!response.ok) throw new Error('Network response was not ok');
                 return response.json();
             })
