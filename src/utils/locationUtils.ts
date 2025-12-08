@@ -80,7 +80,7 @@ export async function getLocationFromZip(
         let data;
         try {
             data = await response.json();
-        } catch (jsonError) {
+        } catch {
             throw new Error('Invalid response format');
         }
 
