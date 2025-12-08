@@ -1,10 +1,9 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import WeatherCard from './WeatherCard';
+import WeatherCard, { WeatherCardProps } from './WeatherCard';
 import { WeatherContext } from '@/context/WeatherContext';
 
-const requiredProps: import('./WeatherCard').WeatherCardProps = {
+const requiredProps: WeatherCardProps = {
     title: 'Today',
     unitSymbol: '°F',
     windLabel: 'Wind',
@@ -70,7 +69,7 @@ describe('WeatherCard', () => {
     it('shows loading animation when loading', () => {
         renderWithMockContext(<WeatherCard {...requiredProps} isFetchingLocation={true} />);
         expect(screen.getByText('Fetching location...')).toBeInTheDocument();
-        expect(screen.getAllByTestId('weather-card-dot').length).toBe(3);
+        expect(screen.getAllByTestId('weather-card-dot')).toHaveLength(3);
     });
 
     it('updates on page title when location changes', () => {

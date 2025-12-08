@@ -23,11 +23,9 @@ describe('getLatLonFromLocation', () => {
 });
 
 describe('getLocationFromZip', () => {
-    const mockFetch = jest.fn();
-    global.fetch = mockFetch;
-
     beforeEach(() => {
-        mockFetch.mockClear();
+        jest.clearAllMocks();
+        global.fetch = jest.fn();
     });
 
     it('should return location details for a valid zip code', async () => {
@@ -42,7 +40,7 @@ describe('getLocationFromZip', () => {
             ],
         };
 
-        mockFetch.mockResolvedValueOnce({
+        (global.fetch as jest.Mock).mockResolvedValueOnce({
             ok: true,
             json: () => Promise.resolve(mockResponse),
         });
@@ -56,7 +54,7 @@ describe('getLocationFromZip', () => {
             longitude: -93.2768,
         });
 
-        expect(mockFetch).toHaveBeenCalledWith('https://api.zippopotam.us/us/55402');
+        expect(global.fetch).toHaveBeenCalledWith('https://api.zippopotam.us/us/55402');
     });
 
     it('should validate zip code format', async () => {
@@ -72,13 +70,13 @@ describe('getLocationFromZip', () => {
     });
 
     it('should handle invalid zip codes', async () => {
-        mockFetch.mockRejectedValueOnce(new Error('Invalid zip code'));
+        (global.fetch as jest.Mock).mockRejectedValueOnce(new Error('Invalid zip code'));
 
         await expect(getLocationFromZip('00000')).rejects.toThrow('Failed to lookup zip code');
     });
 
     it('should handle invalid JSON response', async () => {
-        mockFetch.mockResolvedValueOnce({
+        (global.fetch as jest.Mock).mockResolvedValueOnce({
             ok: true,
             json: () => Promise.reject(new Error('Invalid JSON')),
         });
@@ -87,7 +85,7 @@ describe('getLocationFromZip', () => {
     });
 
     it('should handle empty response data', async () => {
-        mockFetch.mockResolvedValueOnce({
+        (global.fetch as jest.Mock).mockResolvedValueOnce({
             ok: true,
             json: () => Promise.resolve(null),
         });
@@ -96,7 +94,7 @@ describe('getLocationFromZip', () => {
     });
 
     it('should handle invalid response format', async () => {
-        mockFetch.mockResolvedValueOnce({
+        (global.fetch as jest.Mock).mockResolvedValueOnce({
             ok: true,
             json: () => Promise.resolve({ 'post code': '55402' }),
         });
@@ -105,7 +103,7 @@ describe('getLocationFromZip', () => {
     });
 
     it('should handle empty places array', async () => {
-        mockFetch.mockResolvedValueOnce({
+        (global.fetch as jest.Mock).mockResolvedValueOnce({
             ok: true,
             json: () => Promise.resolve({ places: [] }),
         });
@@ -114,7 +112,7 @@ describe('getLocationFromZip', () => {
     });
 
     it('should handle missing required fields', async () => {
-        mockFetch.mockResolvedValueOnce({
+        (global.fetch as jest.Mock).mockResolvedValueOnce({
             ok: true,
             json: () =>
                 Promise.resolve({
@@ -132,7 +130,7 @@ describe('getLocationFromZip', () => {
     });
 
     it('should handle invalid coordinates', async () => {
-        mockFetch.mockResolvedValueOnce({
+        (global.fetch as jest.Mock).mockResolvedValueOnce({
             ok: true,
             json: () =>
                 Promise.resolve({
@@ -151,7 +149,7 @@ describe('getLocationFromZip', () => {
     });
 
     it('should handle network errors', async () => {
-        mockFetch.mockImplementationOnce(() => {
+        (global.fetch as jest.Mock).mockImplementationOnce(() => {
             throw new Error('Network error');
         });
 

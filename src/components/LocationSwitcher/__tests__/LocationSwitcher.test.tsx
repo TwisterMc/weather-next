@@ -1,4 +1,3 @@
-import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import LocationSwitcher from '../LocationSwitcher';
 import { useWeather } from '@/context/WeatherContext';

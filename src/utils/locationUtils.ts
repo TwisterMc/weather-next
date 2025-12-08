@@ -67,22 +67,72 @@ export async function getLocationFromZip(
     zipCode: string
 ): Promise<{ city: string; state: string; latitude: number; longitude: number }> {
     try {
+        // Validate zip code format (5 digits)
+        if (!/^\d{5}$/.test(zipCode)) {
+            throw new Error('Invalid zip code format');
+        }
+
         const response = await fetch(`https://api.zippopotam.us/us/${zipCode}`);
         if (!response.ok) {
-            throw new Error('Invalid zip code');
+            throw new Error('Failed to lookup zip code');
         }
-        const data = await response.json();
-        if (!data.places || !data.places[0]) {
+
+        let data;
+        try {
+            data = await response.json();
+        } catch (jsonError) {
+            throw new Error('Invalid response format');
+        }
+
+        // Validate response format - check that it has the expected structure
+        if (!data || typeof data !== 'object' || !('places' in data)) {
+            throw new Error('Invalid response format');
+        }
+
+        if (!Array.isArray(data.places) || data.places.length === 0) {
             throw new Error('No location found for this zip code');
         }
+
+        const place = data.places[0];
+        if (
+            !place['place name'] ||
+            !place['state abbreviation'] ||
+            place.latitude === undefined ||
+            place.longitude === undefined
+        ) {
+            throw new Error('Incomplete location data');
+        }
+
+        const latitude = parseFloat(place.latitude);
+        const longitude = parseFloat(place.longitude);
+
+        if (isNaN(latitude) || isNaN(longitude)) {
+            throw new Error('Invalid coordinates in location data');
+        }
+
         return {
-            city: data.places[0]['place name'],
-            state: data.places[0]['state abbreviation'],
-            latitude: parseFloat(data.places[0].latitude),
-            longitude: parseFloat(data.places[0].longitude),
+            city: place['place name'],
+            state: place['state abbreviation'],
+            latitude,
+            longitude,
         };
     } catch (error: unknown) {
-        const message = error instanceof Error ? error.message : 'Failed to lookup zip code';
-        throw new Error(message);
+        if (error instanceof Error) {
+            // If it's one of our custom errors, re-throw it
+            const message = error.message;
+            if (
+                message === 'Invalid zip code format' ||
+                message === 'Invalid response format' ||
+                message === 'No location found for this zip code' ||
+                message === 'Incomplete location data' ||
+                message === 'Invalid coordinates in location data' ||
+                message === 'Failed to lookup zip code'
+            ) {
+                throw error;
+            }
+            // For any other error (fetch errors, JSON errors, etc.), return generic message
+            throw new Error('Failed to lookup zip code');
+        }
+        throw new Error('Failed to lookup zip code');
     }
 }
