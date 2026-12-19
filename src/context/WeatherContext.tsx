@@ -75,12 +75,23 @@ export function WeatherProvider({ children }: { children: ReactNode }) {
     const [state, setState] = useState('');
     const [zip, setZip] = useState('');
     const [locError, setLocError] = useState('');
-    const [displayLocation, setDisplayLocation] = useState('Select a location');
     const [isFetchingLocation, setIsFetchingLocation] = useState(false);
     const [usedMyLocation, setUsedMyLocation] = useState(false);
-    const [showLocationForm, setShowLocationForm] = useState(false);
+    const [showLocationForm, setShowLocationForm] = useState(() => {
+        if (typeof window === 'undefined') return false;
+        return !localStorage.getItem('weatherLocation');
+    });
     const [lastUpdated, setLastUpdated] = useState<string | null>(null);
     const [weatherCode, setWeatherCode] = useState<number | null>(null);
+
+    const displayLocation =
+        city && state
+            ? `${city}, ${state}`
+            : usedMyLocation
+              ? 'Loading location...'
+              : latitude === null || longitude === null
+                ? 'Select a location'
+                : 'Loading location details...';
 
     // Helper function to set location details atomically
     const setLocationDetails = (
@@ -302,19 +313,6 @@ export function WeatherProvider({ children }: { children: ReactNode }) {
         }
     }, [latitude, longitude, city, state, zip, usedMyLocation]);
 
-    // Effect to update display location when location details change
-    useEffect(() => {
-        if (city && state) {
-            setDisplayLocation(`${city}, ${state}`);
-        } else if (usedMyLocation) {
-            setDisplayLocation('Loading location...');
-        } else if (latitude === null || longitude === null) {
-            setDisplayLocation('Select a location');
-        } else {
-            setDisplayLocation('Loading location details...');
-        }
-    }, [city, state, usedMyLocation, latitude, longitude]);
-
     // Effect to fetch weather data when location changes
     useEffect(() => {
         fetchWeatherData();
@@ -387,7 +385,6 @@ export function WeatherProvider({ children }: { children: ReactNode }) {
 
         const savedLocation = localStorage.getItem('weatherLocation');
         if (!savedLocation) {
-            setShowLocationForm(true);
             return;
         }
 
@@ -404,7 +401,6 @@ export function WeatherProvider({ children }: { children: ReactNode }) {
 
             // Ensure we have valid coordinates before proceeding
             if (!savedLat || !savedLon) {
-                setShowLocationForm(true);
                 return;
             }
 
@@ -436,7 +432,6 @@ export function WeatherProvider({ children }: { children: ReactNode }) {
             updateLocation();
         } catch (err) {
             console.error('Failed to parse saved location:', err);
-            setShowLocationForm(true);
         }
     }, []); // Only run on mount
 

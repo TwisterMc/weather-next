@@ -23,22 +23,20 @@ export default function LongRangeForecast({ latitude, longitude, isLoading }: Lo
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        fetchWeatherData();
-        // eslint-disable-next-line
-    }, [latitude, longitude]);
+        const abortController = new AbortController();
 
-    function fetchWeatherData() {
-        setLoading(true);
-        setError(null);
+        const fetchWeatherData = async () => {
+            setLoading(true);
+            setError(null);
 
-        fetch(
-            `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=temperature_2m_max,temperature_2m_min,weather_code&temperature_unit=fahrenheit&timezone=America%2FChicago&forecast_days=16`
-        )
-            .then((res) => {
-                if (!res.ok) throw new Error('Failed to fetch forecast');
-                return res.json();
-            })
-            .then((data) => {
+            try {
+                const response = await fetch(
+                    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=temperature_2m_max,temperature_2m_min,weather_code&temperature_unit=fahrenheit&timezone=America%2FChicago&forecast_days=16`,
+                    { signal: abortController.signal }
+                );
+                if (!response.ok) throw new Error('Failed to fetch forecast');
+
+                const data = await response.json();
                 if (!data.daily?.temperature_2m_max || !data.daily?.temperature_2m_min || !data.daily?.weather_code) {
                     setForecast([]);
                     setLoading(false);
@@ -63,12 +61,17 @@ export default function LongRangeForecast({ latitude, longitude, isLoading }: Lo
 
                 setForecast(forecastDays);
                 setLoading(false);
-            })
-            .catch((err) => {
-                setError(err.message);
+            } catch (err) {
+                if (abortController.signal.aborted) return;
+                setError(err instanceof Error ? err.message : 'Failed to fetch forecast');
                 setLoading(false);
-            });
-    }
+            }
+        };
+
+        void fetchWeatherData();
+
+        return () => abortController.abort();
+    }, [latitude, longitude]);
 
     if (loading || isLoading) {
         return (

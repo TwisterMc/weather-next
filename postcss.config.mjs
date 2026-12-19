@@ -1,4 +1,4 @@
-export default {
+const postcssConfig = {
     plugins: {
         'postcss-flexbugs-fixes': {},
         'postcss-preset-env': {
@@ -12,3 +12,5 @@ export default {
         },
     },
 };
+
+export default postcssConfig;
